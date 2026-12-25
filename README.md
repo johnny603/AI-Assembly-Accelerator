@@ -17,6 +17,48 @@ Python packages are required.
 The project has no extra Python dependencies. The Assembly routine uses
 baseline x86-64 SSE2, which is available on x86-64 processors.
 
+## macOS development with Docker
+
+This project targets Linux x86-64 and does not currently build natively on macOS. macOS uses the Mach-O object format and a different platform ABI, while this project uses Linux ELF objects and the System V AMD64 ABI.
+
+You can still use macOS Terminal to develop and run the project inside an Ubuntu Docker container.
+
+### Setup
+
+1. Install and start [Docker Desktop for Mac](https://www.docker.com/products/docker-desktop/).
+2. Open Terminal and navigate to the repository's root directory.
+3. Start an Ubuntu container:
+
+```bash
+docker run --rm -it --platform linux/amd64 \
+  -v "$PWD":/workspace \
+  -w /workspace \
+  ubuntu:24.04 bash
+```
+
+4. Inside the container, install the required tools:
+
+```bash
+apt update
+apt install -y build-essential python3
+```
+
+5. Build and run the project:
+
+```bash
+make clean
+make
+make test
+make run
+```
+
+### Notes
+
+- The `--platform linux/amd64` option ensures the container uses the project's target architecture. This is particularly important on Apple silicon Macs (M-series).
+- Docker Desktop may use emulation to run x86-64 containers on Apple silicon.
+- The repository is mounted at `/workspace`, so source changes and generated build files remain on your Mac.
+- The container is removed when you exit. Packages installed inside it are not retained, so they must be installed again when starting a fresh container.
+
 ## Build and run
 
 ```sh
