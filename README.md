@@ -8,6 +8,9 @@ views. The native Assembly source uses GNU assembler syntax and SSE2 scalar
 floating-point instructions; no NASM, SIMD-width assumptions, or third-party
 Python packages are required.
 
+# Supporting Write up
+https://dev.to/jds64/from-dot-products-to-artificial-intelligence-exploring-the-mathematical-foundations-of-ai-through-5282
+
 ## Requirements
 
 - Linux x86-64 and the System V AMD64 ABI
